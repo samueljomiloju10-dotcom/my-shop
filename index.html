@@ -1,0 +1,26 @@
+<h1 id="title"></h1>
+<input id="newItem" placeholder="Enter product name">
+<button onclick="addProduct()">Add product</button>
+<ul id="products"></ul>
+
+<script>
+  let shopName = "Jack of all trades";
+  let items =["Rice","Beans","Garri","Sugar","Spag","Potato"];
+
+  document.getElementById("title").innerText = shopName;
+
+  function showProducts(){
+    let list = document.getElementById("products");
+    list.innerHTML ="";
+  for (let item of items){
+  list.innerHTML += "<li>"+ item +"</li>";
+  }
+}
+function addProduct(){
+  let name =document.getElementById("newItem").value;
+  items.push(name);
+  showProducts();
+}
+
+showProducts();
+</script>
